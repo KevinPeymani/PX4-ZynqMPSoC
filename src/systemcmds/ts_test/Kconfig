@@ -1,0 +1,5 @@
+menuconfig SYSTEMCMDS_TS_TEST
+	bool "ts_test"
+	default n
+	---help---
+		Test the R5 channels of the PL timestamp block (boards with BOARD_HAS_TS_GPIO only)
