@@ -784,6 +784,9 @@ ControlAllocator::publish_actuator_controls()
 
 	_actuator_motors_pub.publish(actuator_motors);
 
+	// PL timestamp channel R2: actuator_motors published
+	TS_MARK(TS_CH_ACT_MOTORS);
+
 	// servos
 	if (_num_actuators[1] > 0) {
 		int servos_idx;

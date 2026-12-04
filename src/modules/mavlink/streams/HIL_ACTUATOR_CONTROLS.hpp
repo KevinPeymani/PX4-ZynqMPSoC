@@ -115,6 +115,9 @@ private:
 
 			mavlink_msg_hil_actuator_controls_send_struct(_mavlink->get_channel(), &msg);
 
+			// PL timestamp channel R3: HIL_ACTUATOR_CONTROLS sent
+			TS_MARK(TS_CH_ACT_TX);
+
 			return true;
 		}
 

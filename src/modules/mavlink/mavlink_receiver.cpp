@@ -2646,6 +2646,9 @@ MavlinkReceiver::get_message_interval(int msgId)
 void
 MavlinkReceiver::handle_message_hil_sensor(mavlink_message_t *msg)
 {
+	// PL timestamp channel R0: HIL_SENSOR parsed
+	TS_MARK(TS_CH_HIL_SENSOR_RX);
+
 	mavlink_hil_sensor_t hil_sensor;
 	mavlink_msg_hil_sensor_decode(msg, &hil_sensor);
 

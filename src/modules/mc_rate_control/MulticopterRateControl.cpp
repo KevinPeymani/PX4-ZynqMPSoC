@@ -38,6 +38,7 @@
 #include <mathlib/math/Limits.hpp>
 #include <mathlib/math/Functions.hpp>
 #include <px4_platform_common/events.h>
+#include <px4_platform_common/px4_config.h>
 
 using namespace matrix;
 using namespace time_literals;
@@ -114,6 +115,9 @@ MulticopterRateControl::Run()
 	}
 
 	perf_begin(_loop_perf);
+
+	// PL timestamp channel R1: high while the rate controller runs
+	TS_SET(TS_CH_RATE_LOOP, true);
 
 	// Check if parameters have changed
 	if (_parameter_update_sub.updated()) {
@@ -280,6 +284,8 @@ MulticopterRateControl::Run()
 
 		}
 	}
+
+	TS_SET(TS_CH_RATE_LOOP, false);
 
 	perf_end(_loop_perf);
 }
