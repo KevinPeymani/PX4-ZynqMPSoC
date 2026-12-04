@@ -33,6 +33,7 @@
 
 add_library(drivers_board
 	init.c
+	ts_gpio.c
 )
 
 target_link_libraries(drivers_board

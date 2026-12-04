@@ -47,12 +47,16 @@
 #include <syslog.h>
 
 #include "board_config.h"
+#include "mpu.h"
 #include "zynqmp_rpu_rptun.h"
 
 /* Called by the chip boot code */
 
 void zynqmp_rpu_board_initialize(void)
 {
+	/* gpio_r5 is strongly-ordered, so each toggle reaches the PL in program order */
+
+	mpu_configure_region(TS_GPIO_BASE, TS_GPIO_SIZE, MPU_RACR_AP_RWRW | MPU_RACR_XN);
 }
 
 /* Called by drivers_initialize(): registers the /dev/ttyRPMSG0 console and the /dev/ttyRPMSG1 MAVLink link */

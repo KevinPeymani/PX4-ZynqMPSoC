@@ -139,6 +139,12 @@ config BOARD_DEBUG_INIT
     help
         Log each step of px4_platform_init() to syslog, to locate a hang during boot.
 
+config BOARD_TS_NO_MARKS
+    bool "Compile out the PL timestamp markers"
+    default n
+    help
+        Make TS_MARK() and TS_SET() empty, for a build without timestamp taps.
+
 config BOARD_ETHERNET
     bool "Ethernet"
     help

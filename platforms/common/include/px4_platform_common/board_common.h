@@ -326,6 +326,16 @@ typedef uint16_t hw_base_id_t;
 #  define BOARD_OVERLOAD_LED_OFF()
 #endif
 
+/* Timestamping-block markers; boards without them compile them away */
+
+#if !defined(TS_MARK)
+#  define TS_MARK(ch)
+#endif
+
+#if !defined(TS_SET)
+#  define TS_SET(ch, level)
+#endif
+
 #if defined(BOARD_HAS_CONTROL_STATUS_LEDS)
 
 #  if defined(BOARD_ARMED_LED)
