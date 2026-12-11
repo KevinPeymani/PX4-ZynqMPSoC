@@ -5,3 +5,6 @@
 
 # HIL standard VTOL airframe, sets SYS_HITL 1
 param set-default SYS_AUTOSTART 1002
+
+# Takeoff to the mission altitude; a set value, since the airframe's later set-default would replace a default
+param set MIS_TAKEOFF_ALT 50
