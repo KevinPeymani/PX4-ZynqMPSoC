@@ -1,0 +1,7 @@
+#!/bin/sh
+#
+# AMD KV260 RPU VTOL label init, run after rc.board_defaults and before the airframe.
+#------------------------------------------------------------------------------
+
+# HIL standard VTOL airframe, sets SYS_HITL 1
+param set-default SYS_AUTOSTART 1002
