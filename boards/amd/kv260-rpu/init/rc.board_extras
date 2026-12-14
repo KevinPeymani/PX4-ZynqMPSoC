@@ -8,3 +8,6 @@ mavlink stream -d /dev/ttyRPMSG1 -s HIL_ACTUATOR_CONTROLS -r 400
 
 # No data link loss failsafe: the bench GCS leaves heartbeat gaps between runs; set after the airframe, which may default it to 2
 param set NAV_DLL_ACT 0
+
+# Waypoint-only missions accepted: the bench flies loops in the air without a landing; set after the airframe, which may default it to 2
+param set MIS_TKO_LAND_REQ 0
