@@ -8,6 +8,3 @@ param set-default SYS_AUTOSTART 1002
 
 # Takeoff to the mission altitude; a set value, since the airframe's later set-default would replace a default
 param set MIS_TAKEOFF_ALT 50
-
-# No data link loss failsafe, as on the quadcopter; a set value, since the airframe sets a default of 2 later
-param set NAV_DLL_ACT 0
